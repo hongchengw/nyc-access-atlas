@@ -28,14 +28,14 @@ function BboxUpdater({ bbox, onBboxChange }: { bbox: string | null; onBboxChange
 }
 
 function DatasetLoader({
-  key,
+  datasetKey,
   enabled,
   onData,
   onMeta,
   limit,
   bbox
 }: {
-  key: string;
+  datasetKey: string;
   enabled: boolean;
   onData: (r: DatasetResponse) => void;
   onMeta: (r: MetaResponse) => void;
@@ -52,8 +52,8 @@ function DatasetLoader({
     let cancelled = false;
     setLoaded(false);
     Promise.all([
-      fetchData(key, { limit, bbox: bbox ?? undefined }),
-      fetchMeta(key),
+      fetchData(datasetKey, { limit, bbox: bbox ?? undefined }),
+      fetchMeta(datasetKey),
     ]).then(([data, meta]) => {
       if (cancelled) return;
       onData(data);
@@ -63,7 +63,7 @@ function DatasetLoader({
       if (!cancelled) setLoaded(true);
     });
     return () => { cancelled = true; };
-  }, [key, enabled, limit, bbox]);
+  }, [datasetKey, enabled, limit, bbox]);
 
   return null;
 }
@@ -231,6 +231,7 @@ export default function App() {
         {datasets.map(ds => (
           <DatasetLoader
             key={ds.key}
+            datasetKey={ds.key}
             enabled={activeLayers[ds.key]}
             onData={handleData(ds.key)}
             onMeta={handleMeta(ds.key)}
