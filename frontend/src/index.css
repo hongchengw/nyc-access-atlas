@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+#map {
+  height: 100vh;
+  width: 100%;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.leaflet-popup-tip {
+  background: #1e293b;
+}
+
+.leaflet-container {
+  background: #020617;
+}
+
+/* Custom scrollbar for panels */
+.panel-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-scroll::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+/* Layer toggle button */
+.layer-btn {
+  @apply flex items-center gap-2 px-3 py-2 rounded-lg border transition-all text-sm font-medium;
+}
+.layer-btn.active {
+  @apply bg-sky-500/20 border-sky-400 text-sky-300;
+}
+.layer-btn.inactive {
+  @apply bg-slate-800/80 border-slate-600 text-slate-400 hover:border-slate-500;
+}
