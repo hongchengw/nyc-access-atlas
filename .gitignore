@@ -10,6 +10,8 @@ venv/
 node_modules/
 dist/
 *.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
 
 # Local environment and editor files
 .env
